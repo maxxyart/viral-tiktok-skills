@@ -1,6 +1,6 @@
 # Viral Camp — TikTok, Instagram & Facebook Ads Skills
 
-Research **Instagram and TikTok posts** with ScrapeCreators, turn observed hooks into referenced formulas, and adapt them to your product. Ten skills cover account research, hook research, audience comments, competitor Facebook ads, carousel production and video production. The skill folders are independently installable in Claude Code, Codex and other SKILL.md-compatible agents. The repository URL remains `maxxyart/viral-tiktok-skills` for existing users.
+Research **Instagram and TikTok posts** with ScrapeCreators, turn observed hooks into referenced formulas, and adapt them to your product. Eleven skills cover account research, hook research, audience comments, competitor Facebook ads, carousel production, video production and a manual posting board. The skill folders are independently installable in Claude Code, Codex and other SKILL.md-compatible agents. The repository URL remains `maxxyart/viral-tiktok-skills` for existing users.
 
 | Skill | Outcome |
 |---|---|
@@ -15,6 +15,7 @@ Research **Instagram and TikTok posts** with ScrapeCreators, turn observed hooks
 | **[Reference Reel Clone](skills/reference-reel-clone/SKILL.md)** | One-to-one clone of a talking-creator reel with your AI avatar: storyboard, Nano Banana Pro first frame, Omni 1.1 clips with native voice and lip-sync, cloned voice only for faceless voice-over, motion graphics rendered as code, side-by-side check. |
 | **[Facebook Ads Short Analysis (Viral Camp)](skills/facebook-ads-short-analysis/SKILL.md)** | All active ads of an advertiser from Facebook Ad Library via ScrapeCreators: catalog CSV, impression-ranked CSV, formats, landings (App Store / Google Play / web funnels), countries, days live, launch velocity and repeated text. No model calls. |
 | **[Facebook Ads Deep Analysis (Viral Camp)](skills/facebook-ads-deep-analysis/SKILL.md)** | Enriches the short-analysis CSV with Gemini: hook text, first-seconds visual, timestamped script, product moment, emotion and CTA for video, image and carousel creatives, then an interactive HTML report: angles with playable creatives, reach shares, CTA and copy tables, pains and adaptations with Ad Library links. |
+| **[Posting Board](skills/posting-board/SKILL.md)** | Your own small Vercel app for manual posting: the agent sends approved carousels and videos as tasks per account, a person saves the slides and copies the caption on a phone, posts by hand and marks the task published with the link. Exports SQLite/CSV and pulls fresh views through ScrapeCreators. Never posts by itself. |
 
 Both account-analysis skills honor an explicit sample size or all-available scope. Missing data remains missing; partial collection is labeled. A cover-only analysis does not pretend to have inspected the opening video. Every displayed hook formula links to 1–2 specific source posts.
 
@@ -88,6 +89,10 @@ Copy `skills/reference-reel-clone` to the same agent skills directory. It needs 
 ### Facebook ads research
 
 Copy `skills/facebook-ads-short-analysis` and `skills/facebook-ads-deep-analysis` to the same agent skills directory. Short analysis needs Python 3.10+ with `httpx` and a [ScrapeCreators](https://scrapecreators.com) key as `SCRAPE_CREATORS_API_KEY`. Deep analysis adds `google-genai`, `ffmpeg` and a [Gemini key](https://aistudio.google.com/apikey) as `GOOGLE_API_KEY` (optional `XAI_API_KEY` covers images and carousels when Gemini is unavailable). Both scripts accept an explicit `--env-file`.
+
+### Posting Board
+
+Copy `skills/posting-board` to the same agent skills directory. It needs Node 20+, a free [Vercel](https://vercel.com) account and the `vercel` CLI. On first use the skill asks before creating anything, then `bash board/scripts/setup.sh posting-board` (run from a copy of `board/` in a folder with a Latin path) creates the project, a public Blob store and an access key, deploys and prints the phone link. The link contains the access key, so share it only with the people who post. `metrics` needs `SCRAPE_CREATORS_API_KEY`. The free Vercel plan allows about 150 carousels a month (2,000 Blob writes).
 
 ```bash
 python3 -m pip install httpx google-genai

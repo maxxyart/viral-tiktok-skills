@@ -1,0 +1,13 @@
+{
+  "name": "posting-board",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "check": "node --check api/board.js && node --check api/status.js && node --check lib/db.js && node --check public/app.js && node --check scripts/board.mjs",
+    "board": "node scripts/board.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.8.0"
+  }
+}

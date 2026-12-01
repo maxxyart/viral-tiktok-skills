@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)">
+    <meta name="robots" content="noindex">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Выкладка</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%233d63dd%22/%3E%3Cpath d=%22M16 8v12m0 0-5-5m5 5 5-5M9 24h14%22 stroke=%22white%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-row">
+        <h1>Выкладка</h1>
+        <button type="button" id="refresh" class="icon-btn" aria-label="Обновить">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>
+        </button>
+      </div>
+      <nav class="chips" id="chips" aria-label="Аккаунты"></nav>
+      <div class="seg" role="tablist">
+        <button type="button" role="tab" data-tab="todo" class="on" aria-selected="true">К выкладке <span id="n-todo">0</span></button>
+        <button type="button" role="tab" data-tab="published" aria-selected="false">Опубликовано <span id="n-published">0</span></button>
+      </div>
+    </header>
+
+    <main>
+      <p id="msg" class="msg" role="alert" hidden></p>
+      <div id="list" class="list"></div>
+    </main>
+
+    <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+      <div class="sheet-panel">
+        <div class="sheet-bar">
+          <button type="button" id="back" class="back">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Назад
+          </button>
+          <span id="sheet-title" class="sheet-title"></span>
+          <a id="sheet-account" class="sheet-account" target="_blank" rel="noopener"></a>
+        </div>
+        <div class="sheet-body">
+          <h2 id="sheet-hook" class="sheet-hook"></h2>
+          <div id="slides" class="slides"></div>
+          <div class="actions">
+            <button type="button" id="save" class="btn primary"></button>
+            <button type="button" id="copy" class="btn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Скопировать описание
+            </button>
+          </div>
+          <p id="save-hint" class="hint"></p>
+          <div class="block">
+            <div class="label">Описание</div>
+            <p id="caption" class="caption"></p>
+          </div>
+          <div class="block" id="sound-block"><div class="label">Звук</div><p id="sound"></p></div>
+          <div class="block" id="notes-block"><div class="label">Заметки</div><p id="notes"></p></div>
+          <div class="block" id="ref-block"><div class="label">Референс</div><p><a id="ref" target="_blank" rel="noopener"></a></p></div>
+          <div id="publish" class="publish"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
